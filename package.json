@@ -9,14 +9,14 @@
     "start": "next start",
     "lint": "next lint",
     "static": "next build",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d out"
+    "deploy": "npm run build && gh-pages -d out -t true"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
     "next": "15.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "touch-cli": "^0.0.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
