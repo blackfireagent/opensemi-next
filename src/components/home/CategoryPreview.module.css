@@ -1,0 +1,54 @@
+.categorySection {
+  margin: var(--spacing-3xl) 0;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-black);
+}
+
+.categoriesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.categoryPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-white);
+  text-decoration: none;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.categoryPill:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Category colors */
+.tech {
+  background-color: var(--color-primary-blue);
+}
+
+.business {
+  background-color: var(--color-primary-purple);
+}
+
+.health {
+  background-color: var(--color-primary-red);
+}
+
+.culture {
+  background-color: var(--color-primary-orange);
+}
+
+.science {
+  background-color: var(--color-primary-lightblue);
+} 

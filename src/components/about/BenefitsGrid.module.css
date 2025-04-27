@@ -1,0 +1,106 @@
+.benefitsSection {
+  margin-bottom: 3rem;
+}
+
+.benefitsTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 1.5rem 0;
+}
+
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.benefitCard {
+  position: relative;
+  background-color: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.benefitAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+}
+
+.blue {
+  background-color: #4158D0;
+}
+
+.purple {
+  background-color: #C850C0;
+}
+
+.red {
+  background-color: #FF5E62;
+}
+
+.orange {
+  background-color: #FFCC70;
+}
+
+.benefitTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 1rem 0;
+  padding-left: 1rem;
+}
+
+.benefitDescription {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+@media (max-width: 768px) {
+  .benefitsGrid {
+    gap: 1.25rem;
+  }
+  
+  .benefitCard {
+    padding: 1.5rem;
+  }
+  
+  .benefitTitle {
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .benefitDescription {
+    font-size: 0.875rem;
+  }
+  
+  .benefitsTitle {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .benefitCard {
+    padding: 1.25rem;
+  }
+  
+  .benefitsTitle {
+    font-size: 1.375rem;
+    margin-bottom: 1rem;
+  }
+} 

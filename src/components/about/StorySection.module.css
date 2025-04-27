@@ -1,0 +1,61 @@
+.storySection {
+  margin-bottom: 3rem;
+}
+
+.storyTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 1.5rem 0;
+}
+
+.storyContent {
+  background-color: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.storyParagraph {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+}
+
+.storyParagraph:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .storyContent {
+    padding: 1.5rem;
+  }
+  
+  .storyTitle {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .storyParagraph {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .storyContent {
+    padding: 1.25rem;
+  }
+  
+  .storyTitle {
+    font-size: 1.375rem;
+    margin-bottom: 1rem;
+  }
+  
+  .storyParagraph {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+} 

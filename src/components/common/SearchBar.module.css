@@ -1,0 +1,99 @@
+.searchContainer {
+  position: relative;
+  width: 100%;
+}
+
+.searchForm {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.searchInput {
+  width: 100%;
+  height: 56px;
+  padding: 0 50px 0 50px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 28px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.searchInput:focus + .searchIcon {
+  color: #111;
+}
+
+.searchInput::placeholder {
+  color: #aaa;
+}
+
+.clearButton {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.clearButton:hover {
+  color: #555;
+}
+
+@media (max-width: 768px) {
+  .searchInput {
+    height: 50px;
+    font-size: 0.95rem;
+    padding: 0 45px 0 45px;
+  }
+  
+  .searchIcon {
+    left: 18px;
+  }
+  
+  .clearButton {
+    right: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchInput {
+    height: 46px;
+    font-size: 0.9rem;
+    padding: 0 40px 0 40px;
+  }
+  
+  .searchIcon {
+    left: 15px;
+  }
+  
+  .clearButton {
+    right: 15px;
+  }
+} 

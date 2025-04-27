@@ -1,0 +1,12 @@
+.header {
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+  width: 100%;
+}
+
+.headerInner {
+  height: 80px;
+} 

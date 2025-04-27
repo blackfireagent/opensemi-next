@@ -1,0 +1,57 @@
+.heroSection {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--color-primary-blue), var(--color-primary-purple), var(--color-primary-orange));
+  z-index: -1;
+}
+
+.heroContent {
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.2;
+}
+
+.heroDescription {
+  font-size: var(--font-size-md);
+  color: var(--color-white);
+  margin-bottom: var(--spacing-xl);
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.subscribeForm {
+  margin-top: var(--spacing-xl);
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+  
+  .heroTitle {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .heroDescription {
+    font-size: var(--font-size-base);
+  }
+} 

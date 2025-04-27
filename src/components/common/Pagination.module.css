@@ -1,0 +1,120 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 3rem 0;
+  width: 100%;
+  height: 56px;
+  background-color: white;
+  border-radius: 28px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  padding: 0 1rem;
+}
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0 1rem;
+}
+
+.pageNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  color: #555;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pageNumber:hover {
+  background-color: #e0e0e0;
+}
+
+.pageNumber.active {
+  background-color: #4158D0;
+  color: white;
+  cursor: default;
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #4158D0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  padding: 0 0.5rem;
+}
+
+.navButton:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.navButton:not(:disabled):hover {
+  opacity: 0.8;
+}
+
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #555;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    height: 50px;
+    margin: 2.5rem 0;
+  }
+  
+  .navButton {
+    font-size: 13px;
+  }
+  
+  .pageNumber, .ellipsis {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    height: 46px;
+    margin: 2rem 0;
+    padding: 0 0.5rem;
+  }
+  
+  .pageNumbers {
+    padding: 0 0.5rem;
+  }
+  
+  .prevButton {
+    margin-right: auto;
+  }
+  
+  .nextButton {
+    margin-left: auto;
+  }
+  
+  /* Hide page numbers on very small screens and only show prev/next */
+  .pageNumbers {
+    display: none;
+  }
+} 

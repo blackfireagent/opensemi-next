@@ -1,0 +1,74 @@
+.subscriptionContainer {
+  background: linear-gradient(90deg, var(--color-primary-blue), var(--color-primary-purple));
+  padding: var(--spacing-2xl) 0;
+  margin-top: var(--spacing-3xl);
+  color: var(--color-white);
+}
+
+.subscriptionInner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  text-align: center;
+}
+
+.subscriptionTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-white);
+}
+
+.subscriptionDescription {
+  font-size: var(--font-size-md);
+  margin-bottom: var(--spacing-xl);
+  opacity: 0.9;
+}
+
+.subscriptionForm {
+  display: flex;
+  gap: var(--spacing-md);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.subscriptionInput {
+  flex: 1;
+  height: 56px;
+  border-radius: var(--radius-full);
+  border: none;
+  padding: 0 var(--spacing-xl);
+  font-size: var(--font-size-base);
+  box-shadow: var(--shadow-md);
+}
+
+.subscriptionInput:focus {
+  outline: none;
+}
+
+.subscriptionButton {
+  height: 56px;
+  border-radius: var(--radius-full);
+  padding: 0 var(--spacing-xl);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.subscriptionButton:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .subscriptionForm {
+    flex-direction: column;
+  }
+  
+  .subscriptionButton {
+    width: 100%;
+  }
+} 

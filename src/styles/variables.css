@@ -1,0 +1,76 @@
+:root {
+  /* Colors - Primary */
+  --color-primary-blue: #4158D0;
+  --color-primary-purple: #C850C0;
+  --color-primary-orange: #FFCC70;
+  --color-primary-red: #FF5E62;
+  --color-primary-lightblue: #70C1FF;
+
+  /* Colors - Neutrals */
+  --color-black: #111111;
+  --color-dark-gray: #333333;
+  --color-gray: #555555;
+  --color-light-gray: #888888;
+  --color-placeholder: #aaaaaa;
+  --color-border: #e0e0e0;
+  --color-background-light: #f8f9fa;
+  --color-background: #fafafa;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-family-primary: 'Inter', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-md: 18px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 36px;
+  --font-size-4xl: 40px;
+
+  /* Font weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 40px;
+  --spacing-3xl: 56px;
+  --spacing-4xl: 80px;
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0px 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0px 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0px 8px 16px rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* Container sizes */
+  --container-width: 1200px;
+  --container-padding: 16px;
+  
+  /* Z-index layers */
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal: 400;
+  --z-index-popover: 500;
+  --z-index-toast: 600;
+} 

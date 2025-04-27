@@ -1,0 +1,21 @@
+.categoryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2rem;
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .categoryList {
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .categoryList {
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+} 
