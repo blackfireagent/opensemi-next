@@ -6,10 +6,11 @@ import { calculateReadTime, formatDate, slugify } from './utils';
 import { CATEGORIES, LEGACY_CATEGORY_MAP } from './constants';
 
 function resolveCategory(rawCategory) {
-  const clean = String(rawCategory || 'Device').toLowerCase().replace(/[\s_-]/g, '');
+  const clean = String(rawCategory || 'Device').toLowerCase().replace(/[\s_&-]/g, '');
   const mapped = LEGACY_CATEGORY_MAP[clean] || clean;
+  const target = String(mapped).toLowerCase().replace(/[\s_&-]/g, '');
   return CATEGORIES.find(
-    (category) => category.slug.toLowerCase().replace(/[\s_-]/g, '') === mapped
+    (category) => category.slug.toLowerCase().replace(/[\s_&-]/g, '') === target
   ) || {
     name: rawCategory || 'Device',
     slug: mapped,

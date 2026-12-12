@@ -55,7 +55,10 @@ export const LEGACY_CATEGORY_MAP = {
   machinelearning: 'algorithm',
   lithography: 'litho',
   etch: 'etch-deposition',
-  device: 'device'
+  'etch&deposition': 'etch-deposition',
+  etchdeposition: 'etch-deposition',
+  device: 'device',
+  memory: 'device'
 };
 
 // Navigation links

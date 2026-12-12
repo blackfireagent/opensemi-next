@@ -4,7 +4,7 @@ import { CATEGORIES, LEGACY_CATEGORY_MAP } from './constants';
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
 function normalize(value) {
-  return String(value || '').toLowerCase().replace(/[\s_-]/g, '');
+  return String(value || '').toLowerCase().replace(/[\s_&-]/g, '');
 }
 
 function resolveCategory(item) {
