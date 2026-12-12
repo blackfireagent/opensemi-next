@@ -1,14 +1,14 @@
 .subscriptionContainer {
   background: linear-gradient(90deg, var(--color-primary-blue), var(--color-primary-purple));
-  padding: var(--spacing-2xl) 0;
-  margin-top: var(--spacing-3xl);
-  color: var(--color-white);
+  padding: var(--section-gap) 0;
+  margin-top: var(--section-gap);
+  color: var(--color-on-accent);
 }
 
 .subscriptionInner {
-  max-width: 800px;
+  max-width: var(--container-narrow);
   margin: 0 auto;
-  padding: 0 var(--spacing-md);
+  padding: 0 var(--container-padding);
   text-align: center;
 }
 
@@ -16,7 +16,7 @@
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
   margin-bottom: var(--spacing-md);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
 .subscriptionDescription {
@@ -36,7 +36,9 @@
   flex: 1;
   height: 56px;
   border-radius: var(--radius-full);
-  border: none;
+  border: 1px solid transparent;
+  background-color: var(--color-surface);
+  color: var(--color-text);
   padding: 0 var(--spacing-xl);
   font-size: var(--font-size-base);
   box-shadow: var(--shadow-md);
@@ -44,6 +46,13 @@
 
 .subscriptionInput:focus {
   outline: none;
+  border-color: var(--color-on-accent);
+  box-shadow: var(--focus-ring);
+}
+
+.subscriptionInput:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .subscriptionButton {
@@ -52,23 +61,45 @@
   padding: 0 var(--spacing-xl);
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-base);
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
   border: none;
   cursor: pointer;
-  transition: opacity var(--transition-fast);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
-.subscriptionButton:hover {
+.subscriptionButton:hover:not(:disabled) {
   opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.subscriptionButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.successMessage {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.errorMessage {
+  margin-top: var(--spacing-md);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 @media (max-width: 768px) {
   .subscriptionForm {
     flex-direction: column;
   }
-  
+
   .subscriptionButton {
     width: 100%;
   }
-} 
+}

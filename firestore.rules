@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public newsletter signup.
+    // - Anyone may create a subscriber document.
+    // - No public reads (subscriber list stays private).
+    // - Unsubscribe updates are allowed later when auth tokens are added.
+    match /subscribers/{subscriberId} {
+      allow create: if request.resource.data.keys().hasAll(['email', 'status'])
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.status == 'active';
+      allow read, update, delete: if false;
+    }
+
+    // Tracking + campaigns are written by the Cloud Run service using its
+    // service account, not by browsers.
+    match /reading_events/{eventId} {
+      allow read, write: if false;
+    }
+    match /campaigns/{campaignId} {
+      allow read, write: if false;
+    }
+  }
+}

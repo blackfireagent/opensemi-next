@@ -64,8 +64,19 @@
 
   /* Container sizes */
   --container-width: 1200px;
-  --container-padding: 16px;
-  
+  --container-narrow: 760px;
+  --container-padding: clamp(16px, 4vw, 32px);
+  --section-gap: clamp(48px, 6vw, 80px);
+
+  /* Semantic colors (resolve against the active theme) */
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-background-light);
+  --color-text: var(--color-black);
+  --color-text-muted: var(--color-gray);
+  --color-on-accent: #ffffff;
+  --color-danger: #dc2626;
+  --color-success: #059669;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
   /* Z-index layers */
   --z-index-dropdown: 100;
   --z-index-sticky: 200;
@@ -73,4 +84,74 @@
   --z-index-modal: 400;
   --z-index-popover: 500;
   --z-index-toast: 600;
-} 
+}
+
+/* ==========================================================================
+   Synchronized Styles for OpenSemiconductor
+   minimal | crimson | academic | cyber
+   ========================================================================== */
+
+[data-theme="minimal"] {
+  --color-primary-blue: #2563eb;
+  --color-background: #f8fafc;
+  --color-white: #ffffff;
+  --color-border: #e2e8f0;
+  --color-black: #0f172a;
+  --color-dark-gray: #1e293b;
+  --color-gray: #64748b;
+  --color-surface-muted: #f1f5f9;
+  --color-on-accent: #ffffff;
+  --color-danger: #dc2626;
+  --color-success: #059669;
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="crimson"] {
+  --color-primary-blue: #c41e3a;
+  --color-primary-purple: #991b1b;
+  --color-background: #f8f9fa;
+  --color-white: #ffffff;
+  --color-border: #f1f3f4;
+  --color-black: #1a1a1a;
+  --color-dark-gray: #333333;
+  --color-gray: #6c757d;
+  --color-surface-muted: #f3f4f6;
+  --color-on-accent: #ffffff;
+  --color-danger: #b91c1c;
+  --color-success: #047857;
+  --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-theme="academic"] {
+  --color-primary-blue: #1e3a8a;
+  --color-primary-purple: #172554;
+  --color-background: #fbfaf8;
+  --color-white: #ffffff;
+  --color-border: #cbd5e1;
+  --color-black: #1c1917;
+  --color-dark-gray: #292524;
+  --color-gray: #57534e;
+  --color-surface-muted: #f3efe7;
+  --color-on-accent: #ffffff;
+  --color-danger: #991b1b;
+  --color-success: #166534;
+  --font-family-primary: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+
+[data-theme="cyber"] {
+  --color-primary-blue: #06b6d4;
+  --color-primary-purple: #10b981;
+  --color-background: #030712;
+  --color-white: #0f172a;
+  --color-border: #1e293b;
+  --color-black: #f8fafc;
+  --color-dark-gray: #e2e8f0;
+  --color-gray: #94a3b8;
+  --color-surface-muted: #111827;
+  --color-on-accent: #f8fafc;
+  --color-danger: #f87171;
+  --color-success: #34d399;
+  --focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.45);
+  --font-family-primary: 'JetBrains Mono', 'Fira Code', monospace, sans-serif;
+}
+ 

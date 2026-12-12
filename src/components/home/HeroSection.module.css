@@ -25,14 +25,15 @@
 .heroTitle {
   font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-bold);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   margin-bottom: var(--spacing-md);
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .heroDescription {
   font-size: var(--font-size-md);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   margin-bottom: var(--spacing-xl);
   opacity: 0.9;
   max-width: 600px;

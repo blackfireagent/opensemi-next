@@ -5,7 +5,7 @@
 .benefitsTitle {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #111;
+  color: var(--color-text);
   margin: 0 0 1.5rem 0;
 }
 
@@ -17,7 +17,7 @@
 
 .benefitCard {
   position: relative;
-  background-color: white;
+  background-color: var(--color-surface);
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
@@ -34,25 +34,25 @@
 }
 
 .blue {
-  background-color: #4158D0;
+  background-color: var(--color-primary-blue);
 }
 
 .purple {
-  background-color: #C850C0;
+  background-color: var(--color-primary-purple);
 }
 
 .red {
-  background-color: #FF5E62;
+  background-color: var(--color-primary-red);
 }
 
 .orange {
-  background-color: #FFCC70;
+  background-color: var(--color-primary-orange);
 }
 
 .benefitTitle {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #111;
+  color: var(--color-text);
   margin: 0 0 1rem 0;
   padding-left: 1rem;
 }
@@ -60,7 +60,7 @@
 .benefitDescription {
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: #555;
+  color: var(--color-text-muted);
   margin: 0;
   padding-left: 1rem;
 }

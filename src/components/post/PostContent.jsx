@@ -4,26 +4,10 @@ import styles from './PostContent.module.css';
 
 const PostContent = ({
   content,
-  featuredImage,
-  featuredImageCaption,
   author
 }) => {
   return (
     <article className={styles.postContent}>
-      {featuredImage && (
-        <figure className={styles.featuredImage}>
-          <img 
-            src={featuredImage} 
-            alt={featuredImageCaption || 'Featured image'} 
-          />
-          {featuredImageCaption && (
-            <figcaption className={styles.figureCaption}>
-              {featuredImageCaption}
-            </figcaption>
-          )}
-        </figure>
-      )}
-      
       <div 
         className={styles.content}
         dangerouslySetInnerHTML={{ __html: content }}
@@ -40,4 +24,4 @@ const PostContent = ({
   );
 };
 
-export default PostContent; 
+export default PostContent;

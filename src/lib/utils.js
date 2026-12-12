@@ -51,21 +51,3 @@ export function slugify(text) {
     .replace(/-+/g, '-')     // Replace multiple hyphens with a single one
     .trim();
 }
-
-/**
- * Group posts by year for archive
- * @param {Array} posts - The array of posts to group
- * @returns {Object} Posts grouped by year
- */
-export function groupPostsByYear(posts) {
-  return posts.reduce((acc, post) => {
-    const year = new Date(post.date).getFullYear();
-    
-    if (!acc[year]) {
-      acc[year] = [];
-    }
-    
-    acc[year].push(post);
-    return acc;
-  }, {});
-} 

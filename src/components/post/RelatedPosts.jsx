@@ -33,6 +33,7 @@ const RelatedPosts = ({
                   <CategoryPill 
                     category={post.category} 
                     size="small" 
+                    asLink={false}
                   />
                 )}
               </>
@@ -44,4 +45,4 @@ const RelatedPosts = ({
   );
 };
 
-export default RelatedPosts; 
+export default RelatedPosts;

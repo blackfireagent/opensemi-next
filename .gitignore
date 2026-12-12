@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# generated media (hosted on YouTube, not GitHub Pages)
+/public/podcasts/
+/public/videos/
+
 # production
 /build
 

@@ -5,17 +5,19 @@ import styles from './PostHeader.module.css';
 
 const PostHeader = ({ 
   title,
-  description,
+  headerImage = null,
+  headerImageAlt = '',
   author = '',
   date = '',
   readTime = '',
-  category = null
+  category = null,
+  description = ''
 }) => {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
         title: title,
-        text: description,
+        text: description || title,
         url: window.location.href,
       })
       .catch((error) => console.log('Error sharing', error));
@@ -34,8 +36,16 @@ const PostHeader = ({
   return (
     <header className={styles.postHeader}>
       <div className={styles.container}>
+        {headerImage && (
+          <div className={styles.headerImageWrapper}>
+            <img 
+              src={headerImage} 
+              alt={headerImageAlt || title} 
+              className={styles.headerImage} 
+            />
+          </div>
+        )}
         <h1 className={styles.title}>{title}</h1>
-        <p className={styles.description}>{description}</p>
         
         <div className={styles.meta}>
           {author && <span>Written by {author}</span>}
@@ -91,4 +101,4 @@ const PostHeader = ({
   );
 };
 
-export default PostHeader; 
+export default PostHeader;

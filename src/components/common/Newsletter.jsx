@@ -10,6 +10,8 @@ export function Newsletter({
 }) {
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("Thanks for subscribing! We'll be in touch soon.");
   const [error, setError] = useState('');
   
   const validateEmail = (email) => {
@@ -17,7 +19,7 @@ export function Newsletter({
     return re.test(email);
   };
   
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     
@@ -30,33 +32,45 @@ export function Newsletter({
       setError('Please enter a valid email address');
       return;
     }
-    
-    // If custom onSubmit provided, use it
+
     if (onSubmit) {
-      onSubmit(email);
+      setIsSubmitting(true);
+      try {
+        const result = await onSubmit(email);
+        if (result && result.ok === false) {
+          setError(result.message || 'Subscription failed. Please try again.');
+          return;
+        }
+        if (result && result.message) {
+          setSuccessMessage(result.message);
+        }
+      } catch (submitError) {
+        setError('Subscription failed. Please try again.');
+        return;
+      } finally {
+        setIsSubmitting(false);
+      }
     }
-    
-    // Show success message and reset form
+
     setIsSubmitted(true);
     setEmail('');
     
-    // Reset success message after 5 seconds
     setTimeout(() => {
       setIsSubmitted(false);
-    }, 5000);
+    }, 6000);
   };
   
   return (
-    <div className={styles.newsletter}>
+    <div className={`${styles.newsletter} ${dark ? styles.onAccent : ''}`}>
       {title && <h3 className={styles.newsletterTitle}>{title}</h3>}
       {description && <p className={styles.newsletterDescription}>{description}</p>}
       
       {isSubmitted ? (
-        <div className={styles.success}>
-          Thanks for subscribing! We'll be in touch soon.
+        <div className={styles.success} role="status">
+          {successMessage}
         </div>
       ) : (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className={styles.formGroup}>
             <div className={styles.inputWrapper}>
               <span className={styles.inputIcon}>
@@ -72,13 +86,16 @@ export function Newsletter({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 aria-label="Email address"
+                aria-invalid={Boolean(error)}
+                disabled={isSubmitting}
+                required
               />
             </div>
-            <Button type="submit" variant="primary" className={styles.submitButton}>
-              Subscribe
+            <Button type="submit" variant="primary" className={styles.submitButton} disabled={isSubmitting}>
+              {isSubmitting ? 'Subscribing…' : 'Subscribe'}
             </Button>
           </div>
-          {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={styles.error} role="alert">{error}</p>}
         </form>
       )}
     </div>

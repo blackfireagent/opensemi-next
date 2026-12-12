@@ -1,78 +1,93 @@
 import React, { useState } from 'react';
+import { subscribeToNewsletter } from '../../lib/firestore';
 import styles from './PostSubscription.module.css';
 
-const PostSubscription = () => {
+const PostSubscription = ({ topic = '', stylePreference = '' }) => {
   const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("Thanks for subscribing! We'll be in touch soon.");
   const [error, setError] = useState('');
-  
-  const validateEmail = (email) => {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-  };
-  
-  const handleSubmit = (e) => {
-    e.preventDefault();
+
+  const validateEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError('');
-    
+
     if (!email) {
       setError('Please enter your email address');
       return;
     }
-    
+
     if (!validateEmail(email)) {
       setError('Please enter a valid email address');
       return;
     }
-    
-    // Here you would submit the email to your API
-    console.log('Subscription email:', email);
-    
-    // Show success message
+
+    setIsSubmitting(true);
+    const result = await subscribeToNewsletter({
+      email,
+      topics: topic ? [topic] : [],
+      stylePreference,
+    });
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.message || 'Subscription failed. Please try again.');
+      return;
+    }
+
+    setSuccessMessage(result.message);
     setIsSubmitted(true);
     setEmail('');
-    
-    // Reset after 5 seconds
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 5000);
+
+    setTimeout(() => setIsSubmitted(false), 6000);
   };
-  
+
   return (
     <section className={styles.subscriptionContainer}>
       <div className={styles.subscriptionInner}>
         <h2 className={styles.subscriptionTitle}>Enjoyed this article?</h2>
         <p className={styles.subscriptionDescription}>
-          Subscribe to receive weekly insights on AI, technology, and more.
+          Get the next briefing in your inbox. No spam, just engineering signal.
         </p>
-        
+
         {isSubmitted ? (
-          <div className="success-message">
-            Thanks for subscribing! We'll be in touch soon.
+          <div className={styles.successMessage} role="status">
+            {successMessage}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className={styles.subscriptionForm}>
+          <form onSubmit={handleSubmit} className={styles.subscriptionForm} noValidate>
             <input
               type="email"
               className={styles.subscriptionInput}
               placeholder="Your email address"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               aria-label="Email address"
+              aria-invalid={Boolean(error)}
+              disabled={isSubmitting}
+              required
             />
-            <button 
+            <button
               type="submit"
               className={styles.subscriptionButton}
+              disabled={isSubmitting}
             >
-              Subscribe
+              {isSubmitting ? 'Subscribing…' : 'Subscribe'}
             </button>
           </form>
         )}
-        
-        {error && <p className="text-sm mt-sm" style={{ color: '#FF5E62' }}>{error}</p>}
+
+        {error && (
+          <p className={styles.errorMessage} role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </section>
   );
 };
 
-export default PostSubscription; 
+export default PostSubscription;

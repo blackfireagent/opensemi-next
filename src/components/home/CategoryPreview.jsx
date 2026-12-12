@@ -14,7 +14,7 @@ const CategoryPreview = ({ categories = [] }) => {
 
   return (
     <section className={styles.categorySection}>
-      <h2 className={styles.sectionTitle}>Explore Categories</h2>
+      <h2 className={styles.sectionTitle}>Browse by Topic</h2>
       <div className={styles.categoriesContainer}>
         {categoriesList.map((category) => (
           <Link

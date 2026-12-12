@@ -15,19 +15,19 @@
 .about-title {
   font-size: 2.5rem;
   font-weight: 800;
-  color: #111;
+  color: var(--color-text);
   margin: 0 0 1rem 0;
 }
 
 .about-subtitle {
   font-size: 1.125rem;
-  color: #555;
+  color: var(--color-text-muted);
   margin: 0;
   max-width: 700px;
 }
 
 .newsletter-cta {
-  background-image: linear-gradient(to right, #4158D0, #C850C0);
+  background-image: linear-gradient(to right, var(--color-primary-blue), var(--color-primary-purple));
   border-radius: 12px;
   padding: 1.5rem 2rem;
   display: flex;
@@ -39,13 +39,13 @@
 .newsletter-cta-text {
   font-size: 1.125rem;
   font-weight: 700;
-  color: white;
+  color: var(--color-on-accent);
   margin: 0;
 }
 
 .newsletter-cta-button {
-  background-color: white;
-  color: #4158D0;
+  background-color: var(--color-surface);
+  color: var(--color-primary-blue);
   font-weight: 700;
   font-size: 1rem;
   padding: 0.75rem 1.5rem;

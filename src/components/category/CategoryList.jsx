@@ -4,7 +4,7 @@ import CategoryPill from './CategoryPill';
 import styles from './CategoryList.module.css';
 
 /**
- * CategoryList component displays a list of category options
+ * CategoryList component displays a list of category options without duplicate "All"
  * 
  * @param {Object} props - Component props
  * @param {Array} props.categories - Array of category names
@@ -13,6 +13,9 @@ import styles from './CategoryList.module.css';
  * @returns {React.ReactElement} Component JSX
  */
 const CategoryList = ({ categories, activeCategory, onCategoryClick }) => {
+  // Filter out any "All" entry from categories to guarantee exactly one "All" pill
+  const otherCategories = categories.filter((category) => category !== 'All');
+
   return (
     <div className={styles.categoryList}>
       <CategoryPill 
@@ -21,7 +24,7 @@ const CategoryList = ({ categories, activeCategory, onCategoryClick }) => {
         onClick={() => onCategoryClick('All')}
       />
       
-      {categories.map((category) => (
+      {otherCategories.map((category) => (
         <CategoryPill
           key={category}
           name={category}
@@ -39,4 +42,4 @@ CategoryList.propTypes = {
   onCategoryClick: PropTypes.func.isRequired,
 };
 
-export default CategoryList; 
+export default CategoryList;

@@ -22,22 +22,22 @@ const ArticleGrid = ({ articles }) => {
 
   return (
     <div className={styles.articleGrid}>
-      {articles.map((article) => (
-        <div key={article.id} className={styles.articleCard}>
-          <Link href={`/posts/${article.id}`} className={styles.articleLink}>
-            <div className={styles.imageContainer}>
-              {article.coverImage ? (
-                <Image
-                  src={article.coverImage}
-                  alt={article.title}
-                  width={400}
-                  height={225}
-                  className={styles.articleImage}
-                />
-              ) : (
-                <div className={styles.placeholderImage} />
-              )}
-            </div>
+      {articles.map((article) => {
+        const postImg = article.coverImage || article.imageUrl;
+        return (
+          <div key={article.slug || article.id} className={styles.articleCard}>
+            <Link href={`/posts/${article.slug || article.id}`} className={styles.articleLink}>
+              <div className={styles.imageContainer}>
+                {postImg ? (
+                  <img
+                    src={postImg}
+                    alt={article.title}
+                    className={styles.articleImage}
+                  />
+                ) : (
+                  <div className={styles.placeholderImage} />
+                )}
+              </div>
             <div className={styles.articleContent}>
               <h3 className={styles.articleTitle}>{article.title}</h3>
               <p className={styles.articleExcerpt}>{article.excerpt}</p>
@@ -48,8 +48,9 @@ const ArticleGrid = ({ articles }) => {
               </div>
             </div>
           </Link>
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </div>
   );
 };

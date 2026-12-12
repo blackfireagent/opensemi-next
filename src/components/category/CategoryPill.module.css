@@ -1,24 +1,24 @@
 .categoryPill {
   display: inline-block;
   padding: 0.5rem 1rem;
-  background-color: #f5f5f5;
+  background-color: var(--color-surface-muted);
   border-radius: 2rem;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-border);
   font-size: 0.9rem;
-  color: #333;
+  color: var(--color-dark-gray);
   cursor: pointer;
   transition: all 0.2s ease;
   font-weight: 500;
 }
 
 .categoryPill:hover {
-  background-color: #e8e8e8;
+  background-color: var(--color-border);
 }
 
 .categoryPill.active {
-  background-color: #0070f3;
-  color: white;
-  border-color: #0070f3;
+  background-color: var(--color-primary-blue);
+  color: var(--color-on-accent);
+  border-color: var(--color-primary-blue);
 }
 
 @media (max-width: 768px) {

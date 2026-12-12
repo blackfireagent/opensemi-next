@@ -7,15 +7,23 @@
 .newsletterTitle {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
-  color: var(--color-white);
+  color: var(--color-text);
   margin-bottom: var(--spacing-xs);
 }
 
 .newsletterDescription {
   font-size: var(--font-size-md);
-  color: var(--color-white);
-  opacity: 0.9;
+  color: var(--color-text-muted);
   margin-bottom: var(--spacing-md);
+}
+
+.onAccent .newsletterTitle,
+.onAccent .newsletterDescription {
+  color: var(--color-on-accent);
+}
+
+.onAccent .newsletterDescription {
+  opacity: 0.9;
 }
 
 .formGroup {
@@ -33,26 +41,36 @@
   left: var(--spacing-md);
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-gray);
+  color: var(--color-text-muted);
+  pointer-events: none;
 }
 
 .input {
   width: 100%;
   height: 56px;
   border-radius: var(--radius-full);
-  border: none;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   padding: 0 var(--spacing-md) 0 var(--spacing-xl);
   font-size: var(--font-size-base);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .input:focus {
   outline: none;
-  box-shadow: 0 0 0 2px var(--color-primary-blue);
+  border-color: var(--color-primary-blue);
+  box-shadow: var(--focus-ring);
 }
 
 .input::placeholder {
   color: var(--color-placeholder);
+}
+
+.input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .submitButton {
@@ -61,42 +79,53 @@
   padding: 0 var(--spacing-xl);
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-base);
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-primary-blue);
+  color: var(--color-on-accent);
   border: none;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.submitButton:hover {
-  opacity: 0.9;
+.submitButton:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .success {
-  background-color: var(--color-white);
-  color: var(--color-black);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
   font-weight: var(--font-weight-medium);
   text-align: center;
+  border: 1px solid var(--color-border);
 }
 
 .error {
-  color: var(--color-primary-red);
+  color: var(--color-danger);
   font-size: var(--font-size-sm);
   margin-top: var(--spacing-xs);
+}
+
+.onAccent .error {
+  color: var(--color-on-accent);
 }
 
 @media (max-width: 768px) {
   .formGroup {
     flex-direction: column;
   }
-  
+
   .submitButton {
     width: 100%;
   }
-} 
+}

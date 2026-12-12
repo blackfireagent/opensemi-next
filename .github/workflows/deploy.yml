@@ -22,10 +22,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Remove generated media (hosted on YouTube)
+        run: rm -rf public/podcasts public/videos
+
       - name: Build static site
         run: npm run static
         env:
           NEXT_PUBLIC_BASE_PATH: /opensemi-next
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: newsletter-458711
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ vars.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_TRACK_URL: ${{ vars.NEXT_PUBLIC_TRACK_URL }}
+
+      - name: Strip generated media from export
+        run: node scripts/strip-generated-media.mjs
 
       - name: Add .nojekyll file
         run: touch out/.nojekyll

@@ -4,12 +4,12 @@ import Link from 'next/link';
 import AuthorProfile from '@/components/about/AuthorProfile';
 import StorySection from '@/components/about/StorySection';
 import BenefitsGrid from '@/components/about/BenefitsGrid';
+import { SITE_NAME, SITE_DESCRIPTION } from '@/lib/constants';
 
-// Sample author data
 const authorData = {
-  name: 'Sarah Johnson',
-  role: 'Founder and Editor-in-Chief',
-  photo: '/images/authors/sarah.jpg',
+  name: 'OpenSemiconductor Editorial Team',
+  role: 'Semiconductor Research & Intelligence',
+  photo: '/images/author-photo.jpg',
   socialLinks: [
     {
       platform: 'LinkedIn',
@@ -20,39 +20,37 @@ const authorData = {
       url: 'https://twitter.com/',
     },
     {
-      platform: 'Instagram',
-      url: 'https://instagram.com/',
+      platform: 'GitHub',
+      url: 'https://github.com/blackfireagent/opensemi',
     }
   ]
 };
 
-// Sample story paragraphs
 const storyParagraphs = [
-  'InsightMail began in 2020 as a personal project to share industry insights with colleagues. What started as an email to 10 friends has grown into a community of over 10,000 subscribers worldwide.',
-  'Our mission is to deliver thoughtful, well-researched content that helps you stay ahead of trends and make informed decisions in your professional life. Each newsletter is carefully crafted to respect your time while providing maximum value.',
-  'We are proud to be an independent publication funded directly by our readers.'
+  'OpenSemiconductor was created to bridge the gap between academic device physics research and commercial semiconductor fabrication intelligence.',
+  'Every weekday, we synthesize technical breakthroughs, foundry yield advances, EUV lithography developments, and advanced packaging trends into actionable intelligence for engineers and executives.',
+  'Our mission is to remain an independent, deeply technical intelligence publication exploring the silicon frontier.'
 ];
 
-// Sample benefits data
 const benefitsData = [
   {
-    title: 'Expert Analysis',
-    description: 'Deep insights from industry leaders and researchers, distilled into readable content.',
+    title: 'Daily Technical Deep Dives',
+    description: 'Focused analysis covering semiconductor, lithography, etch, device physics, and machine learning.',
     accentColor: 'blue',
   },
   {
-    title: 'Weekly Delivery',
-    description: 'Consistent, timely content delivered directly to your inbox every Wednesday.',
+    title: 'Automated Audio Briefings',
+    description: 'Listen to every newsletter on the go with Kokoro neural voice narration.',
     accentColor: 'purple',
   },
   {
-    title: 'Ad-Free Experience',
-    description: 'Clean, distraction-free content with no sponsored posts or third-party advertisements.',
+    title: 'Research Paper Tracking',
+    description: 'Curated ArXiv papers and patent disclosures summarized with engineering rigor.',
     accentColor: 'red',
   },
   {
-    title: 'Community Access',
-    description: 'Join discussions with like-minded professionals and expand your network.',
+    title: 'Executive Infographics',
+    description: 'Crisp technical architecture diagrams and data cards generated with every issue.',
     accentColor: 'orange',
   }
 ];
@@ -61,31 +59,31 @@ export default function AboutPage() {
   return (
     <>
       <Head>
-        <title>About | InsightMail</title>
-        <meta name="description" content="Discover the story behind our newsletter and the team that creates it" />
+        <title>{`About | ${SITE_NAME}`}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
       </Head>
-      
+
       <header className="about-header">
         <div className="about-container">
-          <h1 className="about-title">About InsightMail</h1>
-          <p className="about-subtitle">Discover the story behind our newsletter and the team that creates it</p>
+          <h1 className="about-title">{`About ${SITE_NAME}`}</h1>
+          <p className="about-subtitle">Daily intelligence on semiconductors, lithography, etch, and devices</p>
         </div>
       </header>
-      
+
       <div className="about-container">
         <AuthorProfile author={authorData} />
-        
-        <StorySection title="Our Story" paragraphs={storyParagraphs} />
-        
+
+        <StorySection title="Our Mission" paragraphs={storyParagraphs} />
+
         <BenefitsGrid title="Why Subscribe?" benefits={benefitsData} />
-        
+
         <div className="newsletter-cta">
-          <p className="newsletter-cta-text">Ready to join? Subscribe to our newsletter</p>
-          <Link href="/subscribe" className="newsletter-cta-button">
-            Subscribe Now
+          <p className="newsletter-cta-text">Stay ahead of the silicon frontier. Subscribe to our newsletter.</p>
+          <Link href="/posts" className="newsletter-cta-button">
+            Browse Posts
           </Link>
         </div>
       </div>
     </>
   );
-} 
+}
