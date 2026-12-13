@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Image from 'next/image';
+import { withBasePath } from '../../lib/utils';
 import styles from './AuthorProfile.module.css';
 
 /**
@@ -12,13 +13,14 @@ import styles from './AuthorProfile.module.css';
  */
 const AuthorProfile = ({ author }) => {
   const { name, role, photo, socialLinks } = author;
+  const photoSrc = withBasePath(photo);
 
   return (
     <div className={styles.authorCard}>
       <div className={styles.profileImageContainer}>
         {photo ? (
           <Image 
-            src={photo} 
+            src={photoSrc} 
             alt={name}
             width={160}
             height={160}
