@@ -52,14 +52,4 @@ A comprehensive device-to-systems perspective from Tampere University highlights
 
 ---
 
-## Memory Cycle: The Next Five Years
-
-The near-term cycle is supply-led. AI infrastructure demand is pulling capacity toward HBM and advanced enterprise DRAM, while legacy DDR4 and LPDDR4 supply remains tight. Counterpoint expects memory module prices to rise through the second quarter of 2026, and global DRAM production is forecast to grow more than 20% in 2026 as suppliers respond. That combination points to a tight 2026 market before new capacity and node migrations begin to ease the imbalance.
-
-The medium-term cycle depends on packaging and 3D scaling. HBM4 moves toward 10-micron bump heights and hybrid wafer-to-wafer bonding, while monolithic 3D DRAM and 1c DRAM migration are the main paths to continue density scaling. If those yields mature, HBM supply should improve; if they do not, AI accelerators will remain the bottleneck and memory pricing will stay firm.
-
-The longer-term cycle is architectural. High-Bandwidth Flash, compute-in-memory, and FeFET/RRAM co-design point to a future where value shifts from raw bit density toward bandwidth, capacity tiering, and energy per bit. The industry will remain cyclical, but the next upcycle is likely to be defined by who can deliver HBM4, 3D DRAM, and compute-in-memory at yield, not simply who can add wafer capacity.
-
----
-
 Stay with OpenSemiconductor for the latest developments, deep technical breakdowns, and verified research updates across the memory device landscape.

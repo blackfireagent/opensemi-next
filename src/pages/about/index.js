@@ -9,7 +9,7 @@ import { SITE_NAME, SITE_DESCRIPTION } from '@/lib/constants';
 const authorData = {
   name: 'OpenSemiconductor Editorial Team',
   role: 'Semiconductor Research & Intelligence',
-  photo: '/images/author-photo.jpg',
+  photo: '/images/opensemi.jpg',
   socialLinks: [
     {
       platform: 'LinkedIn',

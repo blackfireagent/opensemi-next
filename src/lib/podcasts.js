@@ -1,5 +1,6 @@
 import podcastCatalog from '../../content/podcasts.json';
 import { CATEGORIES, TOPIC_CATEGORY_MAP } from './constants';
+import { withBasePath } from './utils';
 
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
@@ -29,6 +30,17 @@ export function getPodcastThumbnail(podcast, quality = 'hqdefault') {
   return hasPlayablePodcast(podcast)
     ? `https://i.ytimg.com/vi/${podcast.youtubeId}/${quality}.jpg`
     : null;
+}
+
+/**
+ * Prefer the episode-specific local cover published with the catalog.
+ * Fall back to the YouTube thumbnail for older episodes without cover art.
+ */
+export function getPodcastCover(podcast) {
+  if (podcast?.cover) {
+    return withBasePath(podcast.cover);
+  }
+  return getPodcastThumbnail(podcast);
 }
 
 export function getAllPodcasts() {

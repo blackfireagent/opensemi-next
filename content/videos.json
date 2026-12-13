@@ -2,11 +2,11 @@
   {
     "id": "ai-reshapes-semiconductor-video-briefing",
     "title": "AI Reshapes Semiconductor - Video Briefing",
-    "description": "Visual briefing on AI-driven chip design, market growth, and semiconductor research.",
-    "youtubeId": "fo0dgVqyKmc",
+    "description": "An educational briefing on the NVIDIA-Synopsys alliance, GenAI for PSS verification, the 2024 market rebound, analog in-memory compute, and specifications as verification oracles. Key messages are revealed with the narration and diagrams.",
+    "youtubeId": "vj1BbfTuQ9w",
     "topic": "machinelearning",
-    "duration": "2:41",
-    "published": "2026-12-12",
+    "duration": "5:38",
+    "published": "2026-12-13",
     "level": "intermediate",
     "category": "Algorithm",
     "categorySlug": "algorithm"
@@ -14,13 +14,13 @@
   {
     "id": "how-dram-works-cells-refresh-arrays-and-hbm",
     "title": "How DRAM Works: Cells, Refresh, Arrays and HBM",
-    "description": "A visual DRAM explainer covering the 1T1C cell, sense amplifiers, read/write timing, HBM, memory hierarchy, and scaling.",
-    "youtubeId": "Gc2-zzQ3VA4",
+    "description": "A visual DRAM explainer covering the 1T1C cell, refresh, array access, sense amplifiers, read/write timing, HBM, memory hierarchy, and 3D DRAM scaling. Key messages appear with the narration; technical diagrams carry the explanation.",
+    "youtubeId": "_yQ6Rz5ImYY",
     "topic": "memory",
     "category": "Device",
     "categorySlug": "device",
-    "duration": "8:15",
-    "published": "2026-12-12",
+    "duration": "7:57",
+    "published": "2026-12-13",
     "level": "intermediate"
   },
   {

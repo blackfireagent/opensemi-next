@@ -28,7 +28,7 @@ export default function PodcastsPage({ podcasts = [] }) {
         <title>{`Podcasts | ${SITE_NAME}`}</title>
         <meta
           name="description"
-          content={`Audio briefings and interviews from ${SITE_NAME}, hosted on YouTube.`}
+          content={`Audio briefings and interviews from ${SITE_NAME}. Episodes are grouped in a YouTube podcast playlist and play inline here.`}
         />
       </Head>
 
@@ -36,8 +36,9 @@ export default function PodcastsPage({ podcasts = [] }) {
         <header className={styles.header}>
           <h1 className={styles.title}>Podcasts</h1>
           <p className={styles.subtitle}>
-            Audio briefings on foundry news, device physics, lithography, and etch. Play them
-            right here; the media is hosted on YouTube.
+            Audio briefings on devices, EDA, manufacturing, lithography, etch, and algorithms.
+            Pick an episode from the list and listen here; episodes are also grouped in the
+            OpenSemiconductor Podcast playlist on YouTube.
           </p>
         </header>
 

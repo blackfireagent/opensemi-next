@@ -8,7 +8,8 @@
     "duration": "3:41",
     "published": "2026-12-12",
     "category": "Algorithm",
-    "categorySlug": "algorithm"
+    "categorySlug": "algorithm",
+    "cover": "/images/podcasts/ai-reshapes-semiconductor-alliances-and-breakthroughs.png"
   },
   {
     "id": "memory-evolution-the-last-10-years-and-the-next-5",
@@ -19,7 +20,8 @@
     "category": "Device",
     "categorySlug": "device",
     "duration": "3:20",
-    "published": "2026-12-12"
+    "published": "2026-12-12",
+    "cover": "/images/podcasts/memory-evolution-the-last-10-years-and-the-next-5.png"
   },
   {
     "id": "20251205-machinelearning-briefing",
@@ -30,7 +32,8 @@
     "duration": "14:20",
     "published": "2025-12-05",
     "category": "Algorithm",
-    "categorySlug": "algorithm"
+    "categorySlug": "algorithm",
+    "cover": "/images/podcasts/20251205-machinelearning-briefing.png"
   },
   {
     "id": "20251204-etch-briefing",
@@ -41,7 +44,8 @@
     "duration": "12:05",
     "published": "2025-12-04",
     "category": "Etch & Deposition",
-    "categorySlug": "etch-deposition"
+    "categorySlug": "etch-deposition",
+    "cover": "/images/podcasts/20251204-etch-briefing.png"
   },
   {
     "id": "20251202-device-briefing",
@@ -52,7 +56,8 @@
     "duration": "15:10",
     "published": "2025-12-02",
     "category": "Device",
-    "categorySlug": "device"
+    "categorySlug": "device",
+    "cover": "/images/podcasts/20251202-device-briefing.png"
   },
   {
     "id": "20251201-semiconductor-briefing",
@@ -63,6 +68,7 @@
     "duration": "13:45",
     "published": "2025-12-01",
     "category": "Manufacturing",
-    "categorySlug": "manufacturing"
+    "categorySlug": "manufacturing",
+    "cover": "/images/podcasts/20251201-semiconductor-briefing.png"
   }
 ]

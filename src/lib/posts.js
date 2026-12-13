@@ -177,7 +177,7 @@ export function getPostBySlug(slug) {
     headings,
     author: {
       name: data.author || 'OpenSemiconductor Editorial Team',
-      avatar: withBasePath('/images/author-photo.jpg'),
+      avatar: withBasePath('/images/opensemi.jpg'),
       bio: 'OpenSemiconductor delivers daily engineering intelligence, research breakthroughs, and supply chain analysis across the semiconductor ecosystem.'
     }
   };
