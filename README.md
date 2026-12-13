@@ -31,58 +31,55 @@ The post page sets `data-theme` on `<html>`, activating the palette in
 
 ## Reading analytics
 
-Set `NEXT_PUBLIC_TRACK_URL` (see `.env.local.example`) to the tracking service base URL.
-The `ReadingBeacon` component then reports dwell time and scroll depth to `/beacon`.
+Set `NEXT_PUBLIC_TRACK_URL` to the tracking service base URL. The `ReadingBeacon`
+component then reports dwell time and scroll depth to `/beacon`.
 
 ## Firestore subscription setup
 
 The site writes subscribers directly to Firestore with the REST API, so no Firebase SDK is bundled.
 
-> **You do not need to create a Firebase project.** This repository's project
-> (`newsletter-458711`) already has Firestore Native mode enabled in Google Cloud
-> (`projects/newsletter-458711/databases/(default)`, `us-central1`). The steps below work
-> entirely from Google Cloud Console. The `NEXT_PUBLIC_FIREBASE_*` names are just the client
-> variable names; they take the GCP project ID and a Google API key.
+1. **Use a Firestore-enabled Google Cloud project**
+   - Firestore Native mode must be enabled.
+   - The `NEXT_PUBLIC_FIREBASE_*` names are client variable names; they take the Google Cloud
+     project ID and a Google API key.
 
-1. **Create a Firestore-enabled API key**
+2. **Create a Firestore-enabled API key**
    - Google Cloud Console → APIs & Services → Credentials → **Create credentials → API key**.
    - Edit the key → **API restrictions** → Restrict key → `Cloud Firestore API`.
-   - **Application restrictions** → HTTP referrers → add:
-     `https://blackfireagent.github.io/*` and `http://localhost:3000/*`.
-   - Do not reuse the existing Gemini key (it is restricted to `generativelanguage.googleapis.com`).
-   - CLI alternative:
-     ```bash
-     gcloud services api-keys create \
-       --project newsletter-458711 \
-       --display-name "opensemi website firestore" \
-       --api-target service=firestore.googleapis.com
-     ```
-2. **Publish security rules**
+   - **Application restrictions** → HTTP referrers → add your local and production origins, e.g.
+     `http://localhost:3000/*` and `https://<your-github-user>.github.io/*`.
+   - Do not reuse a key that is restricted to another API.
+
+3. **Publish security rules**
    - Google Cloud Console → Firestore → **Rules** → paste `firestore.rules` → **Publish**.
-   - This is what makes the public API key safe: it can only create `subscribers` documents,
-     never read or modify the collection.
-3. **Local development** — create `.env.local`:
+   - The public API key is safe only because these rules allow public `create` on `subscribers`
+     and deny reads/updates.
+
+4. **Local development** — create `.env.local`:
    ```
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID=newsletter-458711
-   NEXT_PUBLIC_FIREBASE_API_KEY=your-firestore-api-key
-   NEXT_PUBLIC_TRACK_URL=https://us-central1-newsletter-458711.cloudfunctions.net/trackfunc
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=<your-project-id>
+   NEXT_PUBLIC_FIREBASE_API_KEY=<your-firestore-api-key>
+   NEXT_PUBLIC_TRACK_URL=<your-tracker-url>
    ```
    Restart `npm run dev` after changing env values.
-4. **GitHub Pages** — the key must exist at **build time** because `NEXT_PUBLIC_*` values are
-   inlined into the static bundle. In GitHub: Settings → Secrets and variables → Actions →
-   **Variables** → add `NEXT_PUBLIC_FIREBASE_API_KEY` (and optionally `NEXT_PUBLIC_TRACK_URL`).
-   The workflow passes them into `npm run static`.
 
-Why is this safe? The API key is a public project identifier, not a secret. It only allows calls
-that your Firestore security rules permit. `firestore.rules` allows public `create` on
-`subscribers` and denies reads/updates. The HTTP-referrer restriction limits where the key can be
+5. **GitHub Pages** — `NEXT_PUBLIC_*` values are inlined at build time. In GitHub:
+   Settings → Secrets and variables → Actions → **Variables**, add:
+   - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+   - `NEXT_PUBLIC_FIREBASE_API_KEY`
+   - `NEXT_PUBLIC_TRACK_URL` (optional, only if analytics is enabled)
+
+   The workflow passes these variables into `npm run static`.
+
+Why is the API key public? It is a project identifier, not a secret. It only allows calls that
+your Firestore security rules permit. The HTTP-referrer restriction limits where the key can be
 used from.
 
 ## Build and deploy
 
 ```bash
 npm run build     # static export to out/
-npm run deploy    # build + gh-pages
+npm run deploy    # build + gh-pages (use GitHub Actions on Windows if paths are long)
 ```
 
-Pushes are also published by `.github/workflows/deploy.yml`.
+Pushes to `main` are published by `.github/workflows/deploy.yml` to the `gh-pages` branch.

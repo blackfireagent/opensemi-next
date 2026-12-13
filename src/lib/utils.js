@@ -1,4 +1,28 @@
 /**
+ * Prefix local asset paths with the Next.js basePath used on GitHub Pages.
+ * External URLs, data URLs, and already-prefixed paths are returned unchanged.
+ */
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+
+export function withBasePath(path) {
+  if (!path || typeof path !== 'string') return path;
+  if (/^(https?:)?\/\//.test(path) || path.startsWith('data:') || path.startsWith('mailto:') || path.startsWith('#')) {
+    return path;
+  }
+  if (!BASE_PATH) return path;
+  if (path.startsWith(`${BASE_PATH}/`)) return path;
+  return `${BASE_PATH}${path.startsWith('/') ? '' : '/'}${path}`;
+}
+
+export function withBasePathInHtml(html) {
+  if (!html || !BASE_PATH) return html;
+  return html.replace(/\b(src|href)="(\/(?!\/)[^"]*)"/g, (match, attr, path) => {
+    if (path.startsWith(`${BASE_PATH}/`)) return match;
+    return `${attr}="${BASE_PATH}${path}"`;
+  });
+}
+
+/**
  * Format a date string
  * @param {string|Date} date - The date to format
  * @returns {string} Formatted date (e.g. "June 12, 2023")

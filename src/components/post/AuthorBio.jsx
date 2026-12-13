@@ -1,4 +1,5 @@
 import React from 'react';
+import { withBasePath } from '../../lib/utils';
 import styles from './AuthorBio.module.css';
 
 const AuthorBio = ({ 
@@ -7,7 +8,7 @@ const AuthorBio = ({
   bio 
 }) => {
   // Fallback avatar if none provided
-  const avatarSrc = avatar || '/images/default-avatar.png';
+  const avatarSrc = withBasePath(avatar || '/images/default-avatar.png');
 
   return (
     <div className={styles.authorBio}>

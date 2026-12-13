@@ -1,5 +1,5 @@
 import podcastCatalog from '../../content/podcasts.json';
-import { CATEGORIES, LEGACY_CATEGORY_MAP } from './constants';
+import { CATEGORIES, TOPIC_CATEGORY_MAP } from './constants';
 
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
@@ -10,7 +10,7 @@ function normalize(value) {
 function resolveCategory(item) {
   const raw = item.category || item.topic || 'Device';
   const key = normalize(raw);
-  const slug = LEGACY_CATEGORY_MAP[key] || key;
+  const slug = TOPIC_CATEGORY_MAP[key] || key;
   const category = CATEGORIES.find((entry) => normalize(entry.slug) === normalize(slug));
   return category || { name: raw, slug };
 }

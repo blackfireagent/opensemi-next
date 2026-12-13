@@ -49,15 +49,18 @@ export const CATEGORIES = [
   }
 ];
 
-// Legacy categories map to the current taxonomy.
+// Legacy post categories map to the current taxonomy.
 export const LEGACY_CATEGORY_MAP = {
   semiconductor: 'manufacturing',
   machinelearning: 'algorithm',
   lithography: 'litho',
   etch: 'etch-deposition',
-  'etch&deposition': 'etch-deposition',
-  etchdeposition: 'etch-deposition',
-  device: 'device',
+  device: 'device'
+};
+
+// Media topic aliases (topics are not categories, but need a display category).
+export const TOPIC_CATEGORY_MAP = {
+  ...LEGACY_CATEGORY_MAP,
   memory: 'device'
 };
 

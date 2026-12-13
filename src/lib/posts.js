@@ -2,11 +2,16 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
-import { calculateReadTime, formatDate, slugify } from './utils';
+import { calculateReadTime, formatDate, slugify, withBasePath, withBasePathInHtml } from './utils';
 import { CATEGORIES, LEGACY_CATEGORY_MAP } from './constants';
 
 function resolveCategory(rawCategory) {
   const clean = String(rawCategory || 'Device').toLowerCase().replace(/[\s_&-]/g, '');
+  const direct = CATEGORIES.find(
+    (category) => category.slug.toLowerCase().replace(/[\s_&-]/g, '') === clean
+  );
+  if (direct) return direct;
+
   const mapped = LEGACY_CATEGORY_MAP[clean] || clean;
   const target = String(mapped).toLowerCase().replace(/[\s_&-]/g, '');
   return CATEGORIES.find(
@@ -58,7 +63,7 @@ export function getAllPosts() {
     // Normalize category slug and map legacy categories to the current taxonomy.
     const matchedCat = resolveCategory(categoryRaw);
 
-    const imageUrl = data.featuredImage || data.image || data.thumbnail || (Array.isArray(data.photos) && data.photos[0]) || null;
+    const imageUrl = withBasePath(data.featuredImage || data.image || data.thumbnail || (Array.isArray(data.photos) && data.photos[0]) || null);
     const description = data.subtitle || data.description || extractSummary(content) || 'Latest technical analysis and industry developments.';
 
     return {
@@ -139,7 +144,7 @@ export function getPostBySlug(slug) {
     .replace(/<div[^>]*>\s*<audio[\s\S]*?<\/audio>\s*<\/div>/gi, '')
     .replace(/<audio[\s\S]*?<\/audio>/gi, '');
 
-  const contentHtml = marked.parse(cleanContent, { renderer });
+  const contentHtml = withBasePathInHtml(marked.parse(cleanContent, { renderer }));
 
   const categoryRaw = (Array.isArray(data.categories) && data.categories.length > 0)
     ? data.categories[0]
@@ -151,7 +156,7 @@ export function getPostBySlug(slug) {
 
   const matchedCat = resolveCategory(categoryRaw);
 
-  const imageUrl = data.featuredImage || data.image || data.thumbnail || (Array.isArray(data.photos) && data.photos[0]) || null;
+  const imageUrl = withBasePath(data.featuredImage || data.image || data.thumbnail || (Array.isArray(data.photos) && data.photos[0]) || null);
   const description = data.subtitle || data.description || extractSummary(cleanContent) || 'Latest technical analysis and industry developments.';
 
   return {
@@ -172,7 +177,7 @@ export function getPostBySlug(slug) {
     headings,
     author: {
       name: data.author || 'OpenSemiconductor Editorial Team',
-      avatar: '/images/author-photo.jpg',
+      avatar: withBasePath('/images/author-photo.jpg'),
       bio: 'OpenSemiconductor delivers daily engineering intelligence, research breakthroughs, and supply chain analysis across the semiconductor ecosystem.'
     }
   };
