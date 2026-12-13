@@ -6,7 +6,7 @@
  * security boundary (see opensemi-next/firestore.rules).
  */
 
-const PROJECT_ID = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'newsletter-458711';
+const PROJECT_ID = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || '';
 const API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || '';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
